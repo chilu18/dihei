@@ -29,6 +29,14 @@ The tests exercise the game's actual pitch and calendar functions. They check si
 
 We used ChatGPT and Codex, including GPT-6.3 Astra, for gameplay ideas, development and testing. OpenAI Image Generation supplied artwork. OpenAI Sound generated the trailer's fictional Swiss German voice, score and effects. This is an independent game. Employers, prices and tickets are fictional.
 
+## Licensing
+
+- **Code** · [MIT](LICENSE), including the server and tests.
+- **Documentation and prompts** · [CC BY 4.0](LICENSE-DOCS.md), with credit to Peter Machona.
+- **Branding and creative assets** · Rights reserved where applicable. Use your own branding and media for a new release unless separately authorised.
+
+[Rights and credits](RIGHTS.md) explains the boundaries for mixed files, map data and third-party components.
+
 ## Attribution
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Download the [derivative database](https://dihei-365.peter897262.chatgpt.site/map-data.json) free under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Zürich buildings and wall constraints © Federal Office of Topography swisstopo, swissBUILDINGS3D 3.0, tile 1091-41 (2025). [Three.js MIT notice](game/THREE-LICENSE.txt). See [rights and credits](RIGHTS.md) before reuse.

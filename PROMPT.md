@@ -1,5 +1,7 @@
 # Recreate DIHEI
 
+Prompt and guide © 2026 Peter Machona · [CC BY 4.0](LICENSE-DOCS.md) · [Source](https://github.com/chilu18/dihei/blob/main/PROMPT.md)
+
 This is a new reproduction prompt distilled from an iterative build. It is not a transcript or a claim that one prompt generated the game. For the exact edition, run the included game with the README instructions.
 
 > Build a bilingual English and German 3D browser game called DIHEI about the everyday decisions that turn an unfamiliar city into home. Start in a Zürich café with CHF 500, no job, a hostel bed and 365 days. Make the first choice small enough to understand immediately. Should I spend CHF 6 on coffee or earn CHF 18 helping at a kiosk?

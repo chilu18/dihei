@@ -1,6 +1,21 @@
 # DIHEI rights and credits
 
-The original game code, documentation and reproduction prompt are published for inspection. No additional open-source licence has been selected. Existing rights under applicable law, GitHub’s terms and the third-party licences below are unaffected. No additional rights to the DIHEI name, trailer, voice, artwork or audio are granted here.
+## What you can reuse
+
+| Material | Terms |
+| --- | --- |
+| Original software, including JavaScript, HTML and CSS code, the local server, tests and code examples | [MIT](LICENSE). Keep the copyright and permission notices in copies or substantial portions. |
+| Original documentation and prompt text, including the reproduction guide | [CC BY 4.0](LICENSE-DOCS.md). Credit Peter Machona, link to the licence and indicate changes when sharing. |
+
+These permissions apply by content, including in files that combine code, data and creative work. The MIT licence covers the software portions of those files. The documentation and prompts are licensed separately under CC BY 4.0.
+
+## Branding and creative assets
+
+Peter Machona reserves all rights he holds in DIHEI branding and original creative assets. Neither licence grants trademark rights or permission to use the DIHEI name, logo or visual identity as branding for a different release.
+
+The code and documentation licences exclude the trailer, music, narration, sound effects, artwork, textures, portraits, original in-game dialogue and other creative assets, including material embedded in code. This covers the media in game/ such as DIHEI.mp4, WebP images and WAV files. For a new game using the code, supply your own branding and assets or obtain separate permission.
+
+These reservations do not restrict attribution, lawful references to the project, existing third-party permissions, rights under GitHub’s terms or uses permitted by law.
 
 ## Separately licensed material
 
