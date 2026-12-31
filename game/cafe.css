@@ -1,0 +1,15 @@
+#veil.cafe{background:linear-gradient(90deg,rgba(19,12,6,.76),transparent 82%),linear-gradient(0deg,#180f08b0,transparent 58%),url(cafe.webp) center/cover #382414;padding:0;place-items:start}
+.cafe article{width:100%;min-height:100%;display:flex;flex-direction:column;align-items:flex-start;background:none;color:#fffaf1;box-shadow:none;padding:clamp(22px,5vw,78px);padding-bottom:9vh}
+.cafe header{width:100%;margin-bottom:auto;padding-bottom:14vh}
+.cafe strong:before{content:"⌂";background:#de271c;color:white;display:inline-grid;place-items:center;width:29px;height:29px;font:bold 28px/1 Arial;margin-right:10px;vertical-align:middle}
+.cafe button{background:#18130c88;border:1px solid #ffffff61}
+.cafe #meta{color:#ffe5ba;letter-spacing:2px}
+.cafe h1{font:normal clamp(44px,7vw,104px)/1 Georgia,serif;letter-spacing:-.055em;margin:18px 0}
+.cafe #copy{max-width:26em;font-size:clamp(18px,2vw,26px);min-height:3em;text-shadow:0 1px 6px black}
+.cafe #options{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cafe #options button{padding:15px 20px}
+.cafe #options button:first-child{border-color:transparent}
+.cafe #options button:first-child:after{content:""}
+.cafe #info{display:none}
+#options button:disabled{opacity:.55;cursor:default}
+@media(max-width:600px){#veil.cafe{background-position:60% center;background-image:linear-gradient(180deg,#10090090,transparent 23%),linear-gradient(0deg,#170e08fa,transparent 85%),url(cafe.webp)}.cafe article{padding:18px 18px 8vh}.cafe strong{font-size:17px}.cafe #options button{padding:13px}.cafe nav{gap:4px}}

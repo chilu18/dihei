@@ -1,0 +1,323 @@
+<!doctype html><html lang="de-CH"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; frame-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><style>html:not([data-ready]){display:none!important}body #cover i{clip-path:polygon(0 44%,50% 0,100% 44%,88% 44%,88% 95%,60% 95%,60% 64%,40% 64%,40% 95%,12% 95%,12% 44%)}body #cover{height:78px}body #cover i{width:46px;height:46px}</style><script>
+ function allowedContext(){return /^https?:$/.test(location.protocol)&&window.origin===location.origin&&window===top}
+ if(allowedContext()){document.documentElement.dataset.ready='yes'}
+ else if(window===top){addEventListener('DOMContentLoaded',()=>{document.body.replaceChildren('Open the game at its root URL over HTTPS or loopback HTTP.');document.documentElement.dataset.ready='notice'})}
+ </script><meta name="viewport" content="width=device-width,initial-scale=1"><title>DIHEI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#172330;color:#191b1d;font:16px/1.4 "Helvetica Neue",Arial,sans-serif}iframe,#veil{position:fixed;inset:0;border:0;width:100%;height:100%}#veil{display:grid;place-items:safe center;overflow:auto;padding:16px;background:#0e18244d;backdrop-filter:blur(6px)}[hidden]{display:none!important}
+article{width:min(100%,480px);background:#faf9f4;box-shadow:0 25px 80px #06122566;padding:clamp(18px,4vw,32px);border-radius:5px;overflow:hidden}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+strong{font-size:21px;letter-spacing:-1px}small,b,label{font:600 11px/1.35 ui-monospace,monospace;letter-spacing:1px;text-transform:uppercase}
+button{border:0;background:#e7e6e0;color:inherit;font:600 15px/1.28 inherit;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;padding:14px;text-align:left;border-radius:3px}button:hover{filter:brightness(.93)}button:focus-visible{outline:3px solid #2480d1}
+nav button,#voice{padding:7px 10px;font-size:12px}h1{font-size:clamp(32px,5vw,42px);letter-spacing:-1.8px;line-height:1.02;margin:12px 0}p{margin:12px 0}#options{display:grid;gap:7px;margin-top:20px}#options button:first-child{color:white;background:#da2419}#options button:after{content:"→";float:right;margin-left:6px}
+#cover{background:#df2518;color:white;overflow:hidden;height:150px;position:relative;margin:22px 0;display:grid;place-content:center}svg{position:absolute;width:100%;height:100%}#cover i{display:block;width:70px;height:70px;background:white;clip-path:polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%);z-index:1}
+#hud{position:fixed;left:3%;top:94px;background:#fffdf5;box-shadow:0 3px 12px #13223933;border-left:6px solid #e32c1b;padding:10px 14px}#hud small{display:block;margin-top:3px}
+aside{padding:12px 0;border-block:1px dashed #999;margin:15px 0}aside b{color:#b2180b}blockquote{margin:14px 0;color:#56595b;font-style:italic}#meta{display:block;margin-top:20px;color:#994037}#info{font-size:12px;color:#606465}#voice{margin-top:8px}
+@media(max-width:600px){#hud{top:76px;font-size:12px}#cover{height:115px}}
+#meta:empty,#info:empty{display:none}
+#balance{margin:18px 0 20px;background:linear-gradient(112deg,#172533,#293d4f);color:white;padding:20px;border-radius:10px;position:relative;overflow:hidden}
+#balance strong{display:block;font-size:clamp(34px,6vw,46px);letter-spacing:-1.6px;margin-top:5px;font-variant-numeric:tabular-nums}
+#balance:after{content:"⌂";position:absolute;font:bold 178px/1 Arial;right:-6px;bottom:-18px;opacity:.08}
+.entry{display:flex;justify-content:space-between;gap:6px;padding:11px 0;border-bottom:1px solid #d9d8d3;font-size:14px}
+.entry span{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.credit{color:#176646}
+details{margin-top:16px;font-size:14px}summary{cursor:pointer;font-weight:600}
+@media(prefers-reduced-motion:no-preference){#balance{animation:arrive .35s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(8px)}}}
+@media(max-height:740px){article{padding:18px 22px}#options{margin-top:14px}#options button{padding:11px}#balance{padding:14px;margin:12px 0}#meta{margin-top:12px}#info{margin-bottom:0}h1{font-size:34px}}
+svg.country{position:static;display:block;height:auto;max-height:min(220px,26vh);margin:0 auto 6px}
+.country path{stroke:#faf9f4;stroke-width:1.25;cursor:pointer}.country path:hover{fill:#fc8d4f}
+.legend{color:#4a565c;text-align:center;font-size:12px}
+#destination{width:100%;padding:10px;border:1px solid #c4c6c6;font:600 16px system-ui;margin-top:12px;background:white;color:#132539}
+button:disabled{opacity:.45;cursor:default}
+#balance+small+.ledger{max-height:125px;overflow:auto}
+#veil{align-items:safe center;grid-template-columns:minmax(0,1fr)}
+.calendar{display:grid;gap:8px;margin:12px 0}.calendar progress{width:100%;height:7px;border:0;appearance:none;accent-color:#d92a1b;background:#e4e1d7}.calendar progress::-webkit-progress-bar{background:#e4e1d7}.calendar progress::-webkit-progress-value{background:#d92a1b}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-weight:600;font-size:14px}.pair small,.calendar b{color:#666960}
+.goal{display:block;font-size:13px;margin-top:4px;color:#a32517}
+.ledger{max-height:150px;overflow:auto}
+article.account #options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:15px}
+article.account #options button{font-size:13px;padding:11px}
+article.account #options button:after{display:none}
+article.account #options button:first-child{grid-column:1/-1;font-size:15px;text-align:center}
+article.account #balance{margin:10px 0;padding:12px 18px}
+article.account #balance strong{font-size:32px}
+article.account h1{font-size:31px;margin:7px 0}
+article.account #meta{margin-top:12px}
+article.account details{margin-top:10px}
+@media(max-width:500px){#hud{top:74px;max-width:55%;font-size:12px}.pair{font-size:13px}}
+.stamps{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.stamps span{padding:4px 7px;border:1px dashed #a4a6a3;color:#636769;border-radius:4px;font-size:12px}
+.stamps .stamped{color:#176956;border:2px double currentColor;font-weight:bold;background:#e7f3e9}
+#tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 10px}
+#tiles button{text-align:center;background:#e5e9eb;border:1px solid #c3cbd1;font-size:17px;padding:18px 5px}
+#tiles button[aria-pressed=true]{background:#176956;color:white;border-color:#176956}
+#answer{text-align:center;font:600 15px monospace;color:#175547}
+#options button:disabled{opacity:.5;cursor:default}
+#credits{display:block;font-size:12px;margin-top:14px;color:inherit;text-underline-offset:3px}.cafe #credits{color:white;text-shadow:0 1px 5px #000}#micNotice{font-size:14px;line-height:1.4;color:#223449;padding:10px;background:#e7eee9}</style><link rel="stylesheet" href="shift.css">
+<style>@media(pointer:coarse){#hud{top:calc(72px + env(safe-area-inset-top));left:12px;max-width:54%;padding:8px 12px;border-radius:12px;font-size:12px}#hud .goal{font-size:12px}#options button,nav button{min-height:44px;touch-action:manipulation}}@media(pointer:coarse) and (max-height:520px){#hud{top:60px;max-width:198px;padding:6px 10px}#hud .goal{display:none}}</style>
+<iframe allow="microphone 'none'; camera 'none'" name="schweizerpass" title="3D walk" id="world"></iframe>
+<button id="hud" hidden></button>
+<div id="veil"><article role="dialog" aria-modal="true" aria-labelledby="heading">
+<header><strong>DIHEI</strong><nav><button id="lang"></button><button id="sound"></button></nav></header>
+<div id="cover"><svg viewBox="0 0 420 150" preserveAspectRatio="none" aria-hidden="true"></svg><i></i></div>
+<small id="meta"></small><h1 id="heading"></h1><div id="copy"></div><div id="options"></div><p id="info"></p><a id="credits" href="credits" target="_blank" rel="noopener noreferrer">Credits · Datenschutz / Privacy</a>
+</article></div>
+<link rel="stylesheet" href="cafe.css"><script src="cafe.js"></script><script src="yodel.js"></script><script src="character.js"></script><script src="shifts.js"></script><script src="year.js"></script><script src="life-ui.js"></script><script src="encounters.js"></script><script src="cantons.js"></script><script src="tiles.js"></script><script>if(!allowedContext())throw Error('Blocked game context');
+
+const $=id=>document.getElementById(id),world=$('world'),key='dihei.astra.1'
+document.querySelector('svg').innerHTML=Array.from({length:42},(_,i)=>'<path fill="none" stroke="white" opacity=".32" stroke-width=".65" d="M-10 '+(i*5-35)+' Q90 '+(i*3+42)+' 160 '+(i*4+23)+' T305 '+(i*6-70)+' T460 '+(i*4+35)+'"/>').join('')
+const initial=()=>({life:Year.start(),character:{type:"INTJ"},contacts:0,cash:0,entries:[],city:'Zürich',en:true,mute:false,log:[],ticket:false,accepted:false,crossed:false,events:[]})
+let s=initial(),page,clip
+try{Object.assign(s,JSON.parse(localStorage.getItem(key)))}catch{}
+if(s.accepted&&!s.entries.length){
+ s.entries.push(['Startguthaben','Opening deposit',500])
+ if(s.cash!==500)s.entries.push(['Bisherige Buchungen','Previous activity',s.cash-500])
+}
+function post(de,en,amount){s.entries.push([de,en,amount]);s.cash+=amount}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+const t=(de,en)=>s.en?en:de
+function scenePath(){return s.city==='Bern'?'Bern':'Bridge'}
+function load(){world.src=scenePath()}
+function speak(n){clip?.pause();if(!s.mute){clip=new Audio('stamp.wav');clip.play().catch(()=>{})}}
+function isGameScene(){
+  try{
+   const expected=new URL(scenePath(),location.href).href
+   return allowedContext() && world===document.getElementById('world') && world.src===expected &&
+    world.contentWindow.origin===location.origin && world.contentWindow.location.href.split('#')[0]===expected
+  }catch{return false}
+ }
+ function pause(value,restore=null){if(!isGameScene())return;world.contentWindow.postMessage({type:'pass-pause',value,en:s.en,ticket:s.ticket,target:s.life.target,riding:s.shift?.job==="rider",job:s.life.job,home:s.life.home,campus:s.campus,completed:s.events,restore},location.origin)}
+function walk(){
+ stopMic()
+ if(s.life.days===365)return show('final')
+ if(s.shift?.job==='cafe')return show('counter')
+ page='walk';save();$('veil').hidden=true;$('hud').hidden=false
+ $('hud').innerHTML=t('Bankkonto','Bank account')+' · CHF '+s.cash+'<small>'+calendar()+'</small><span class="goal">'+(Year.due(s.life)?t('Fällig','Due')+' · CHF '+Year.due(s.life):s.city==='Bern'?'Bern':!s.life.job?t('Stelle finden','Find a job'):!s.life.home?t('Wohnung finden','Find a home'):Year.places[s.life.job].name)+'</span>'
+ if(s.shift)$('hud').innerHTML='Kurblino AG · '+(s.shift.index+1)+' / 2<small>'+t('Aufträge','Manifest')+'</small>'
+ world.inert=false;pause(false);world.focus()
+}
+function panel(meta,title,body,note=''){
+ $('meta').textContent=meta;$('heading').textContent=title;$('copy').innerHTML=body;$('info').textContent=note;$('options').replaceChildren()
+}
+function choice(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;$('options').append(b)}
+function record(de,en){s.log.push([de,en]);save()}
+function outcome(delta){
+ return (delta>0?'+':'−')+' CHF '+Math.abs(delta)
+}
+const bernStops=[['market',187,29,'Marktgasse'],['federal',53,101,'Bundeshaus'],['aare',331.49,266,'Aare']]
+const nextStop=()=>bernStops.find(([id])=>!s.events.includes(id))
+let selected='Luzern'
+function tour(){
+ const unlocked=s.events.includes('aare')
+ const completed=stamped
+ const count=stampCount()
+ const map=Object.entries(geography).map(([name,{x,y,d,code}])=>{
+ const darkTile=name===selected||completed(name)||['Zürich','Bern'].includes(name)
+ const fill=name===selected?'#c52a19':completed(name)?'#18705a':darkTile?'#173452':'#d5d9d1'
+ return '<path data-name="'+name+'" fill="'+fill+'" d="'+d+'"><title>'+name+'</title></path><text text-anchor="middle" pointer-events="none" font-size="19" font-weight="600" x="'+(x+29)+'" y="'+(y+31)+'" fill="'+(darkTile?'white':'#122838')+'">'+code+'</text>'
+ }).join('')
+ panel(t('Kantone','Cantons')+' · '+count+' / 26 · CHF '+s.cash,count===26?t('Alle 26 Kantone besucht!','All 26 cantons visited!'):t('Schweizer Reise','Swiss journeys'),
+ '<svg class="country" viewBox="0 0 460 225" aria-label="Schweiz">'+map+'</svg><div class="legend">'+t('Rot · Auswahl　 Grün · Erledigt','Red · Selected　 Green · Complete')+'</div><select id="destination" aria-label="Destination">'+Object.keys(geography).map(n=>'<option '+(n===selected?'selected':'')+'>'+n+'</option>').join('')+'</select>')
+ const pick=n=>{selected=n;show('tour')}
+ $('destination').onchange=e=>pick(e.target.value)
+ document.querySelectorAll('[data-name]').forEach(el=>el.onclick=()=>pick(el.dataset.name))
+ const note=txt=>$('copy').insertAdjacentHTML('beforeend','<p>'+txt+'</p>')
+ if(selected==='Zürich'){
+  note(t('3D · ETH Zürich und Zürich HB','3D walk · ETH Zürich and Zürich HB'))
+  if(s.city==='Zürich'){
+   if(!completed('Zürich'))choice(t('Weg zur ETH anzeigen','Set route to ETH Zürich'),()=>{s.life.target=null;s.campus=true;walk()})
+   choice(t('Weg zum HB anzeigen','Set route to Zürich HB'),()=>{s.life.target=null;s.campus=false;walk()})
+  }else if(unlocked)choice(t('Rückreise nach Zürich','Return to Zürich')+' · '+(s.cash>=52?'− CHF 52':t('CHF 52 auf Rechnung','Bill me CHF 52')),()=>{
+    if(s.cash<52)s.life.bills.push({kind:'rail',sum:52,day:s.life.days+1})
+    else post('Bern → Zürich HB','Bern → Zürich HB',-52)
+    Year.advance(s,1,false,post);s.city='Zürich';s.life.target=null;s.campus=!completed('Zürich');s.pos=[-223,-808,0,0];load();walk()
+  })
+  else note(t('Erst die Berner Route abschliessen.','Finish the Bern walk first.'))
+ }else if(selected==='Bern'){
+  note(t('3D · Marktgasse → Bundeshaus → Aare','3D walk · Marktgasse → Bundeshaus → Aare'))
+  if(s.city==='Zürich')choice(t('Zum Billettautomaten in Zürich gehen','Walk to the ticket machine in Zürich'),()=>{s.life.target=null;s.campus=false;walk()})
+  else choice(t('In Bern weitergehen','Keep walking in Bern'),walk)
+ }else{
+  const row=trips.find(r=>r[0]===selected)
+  const [name,place,de,en,plus,bde,ben,minus]=row
+  note('<b>'+place+'</b> · '+t('Tagesausflug','Day trip'))
+  if(completed(name)){
+   note(t('Bereits besucht.','Already visited.'))
+   choice(t('Nochmals spielen · kostenlos','Replay challenge · free'),()=>startOuting(row,false))
+  }else if(!unlocked){
+   note(t('Nach dem Spaziergang zur Aare verfügbar.','Unlocks after the Bern walk to the Aare.'))
+   if(s.city==='Bern')choice(t('In Bern weitergehen','Keep walking in Bern'),walk)
+   else choice(t('Zum Zürich HB','Route to Zürich HB'),()=>routeTo(null))
+  }else{
+   note(t('Aufgabe lösen und abschliessen. Fahrt inklusive. Ein Tag kostet zusätzlich CHF ','Solve the challenge to finish. Travel included. One day of living costs adds CHF ')+(s.life.home?22:77)+'.')
+   choice(t(de,en)+' · '+outcome(plus),()=>startOuting(row,false))
+   action(t(bde,ben)+' · '+outcome(-minus),()=>startOuting(row,true),s.cash<minus)
+  }
+ }
+ choice(t('Bankkonto','Bank account'),()=>show('wallet'))
+}
+
+function show(id){
+ stopMic()
+ cafeTrack?.pause();cafeTrack=null
+ if(id!=='yodel')heard=false
+ if(s.shift&&!['counter','manifest','cancel','handoff'].includes(id))id=s.shift.job==='cafe'?'counter':'manifest'
+ if(id==='visit'&&visiting){
+  const kind=Year.places[visiting].wage?'gender':'race'
+  if(!s.events.includes('social-'+kind)&&s.character.stories){
+   s.events.push('social-'+kind);id=kind
+  }
+ }
+ document.querySelector('article').classList.toggle('play',id==='counter')
+ if(s.life.days===365&&!['final','bills','reset','report','yodel','tap','practicePassed'].includes(id))id='final'
+ document.querySelector('article').classList.toggle('account',id==='wallet')
+ $('veil').classList.toggle('cafe',id==='cafe')
+ page=id;save();world.inert=true;pause(true);$('veil').hidden=false;$('hud').hidden=true;$('cover').hidden=id!=='intro'
+ document.documentElement.lang=s.en?'en':'de-CH';$('lang').textContent=s.en?'DE':'EN';$('sound').textContent=s.mute?t('Ton an','Unmute'):t('Ton aus','Mute')
+ const money='CHF '+s.cash
+ if(id==='cafe')cafeScene()
+ else if(id==='excursion')excursion()
+ else if(id==='neighbour')conversation()
+ else if(id==='character')character()
+ else if(id==='yodel')yodelPanel()
+ else if(id==='tap')tapPanel()
+ else if(id==='gender'||id==='race')socialScene(id)
+ else if(id==='response'){
+  panel(s.character.type,t('Ihre Antwort','Your response'),s.log.at(-1)[+s.en]);choice(t('Weiter','Continue'),()=>show('visit'))
+ }
+ else if(s.shift)shiftPanel(id)
+ else if(id==='practicePassed'&&s.accepted){
+  panel('✓ · DIHEI',t('Bravo!','You nailed it!'),t('Alle drei Runden geschafft. Ihr Spielstand bleibt erhalten.','All three rounds complete. Your current game is unchanged.'))
+  choice(t('Bankkonto','Bank account'),()=>show('wallet'))
+ }else if(id==='approved'){
+  panel('DIHEI · ✓',t('Ihr Reisetagebuch','Your travel journal'),t('Ein Jahr, 26 Kantone. Welche Orte werden Ihnen vertraut?','One year, 26 cantons. Which places will start to feel familiar?'))
+  choice(t('Tagebuch öffnen','Open journal'),()=>{if(!s.accepted){s.accepted=true;post('Startguthaben','Opening deposit',500)}speak(1);show('wallet')})
+ }
+ else if(['listings','housing','report','visit','bills','final'].includes(id))lifePanel(id);else if(id==='tour'){tour()}else if(id==='intro'){
+ panel('Café Nübli · Zürich',t('Lust auf ein Spiel?','Fancy a game?'),t('Unser freiwilliges Tonspiel ist vom Jodeln inspiriert. Es ist für alle da. Sie können es ohne Nachteil überspringen.','Yodelling inspired this little café game. Everyone is welcome. Play along or skip it. Either way, the same year awaits you.'),t('Fiktives Spiel · 365 Tage · CHF 500. Finden Sie Arbeit und eine Wohnung. Alle Preise sind erfunden.','A fictional year · CHF 500. Find work and a home. All prices are invented.'))
+ choice(t('Direkt zum Tagebuch','Skip to my journal'),()=>show('approved'))
+ choice(t('Ohne Mikrofon spielen','Play without microphone'),()=>show('tap'))
+ choice(t('Mit der Stimme spielen','Play with my voice'),()=>show('yodel'))
+ choice(t('Figur gestalten','Create character')+' · '+s.character.type,()=>show('character'))
+
+ }else if(id==='wallet'){
+ const l=s.life,fresh=s.city==='Zürich'&&!l.job&&!s.crossed&&!s.log.length
+ const rows=s.entries.slice().reverse().map(row=>'<div class="entry">'+row[+s.en]+'<span class="'+(row[2]>0?'credit':'')+'">'+(row[2]>0?'+':'−')+' CHF '+Math.abs(row[2]).toFixed(2)+'</span></div>').join('')
+ const zh=s.city==='Zürich',target=Year.places[l.target]?.name||(s.campus?'ETH Zürich':'Zürich HB')
+ panel(s.city,t('Mein Bankkonto','My bank account'),
+ '<div id="balance"><small>'+t('Verfügbares Guthaben','Available balance')+'</small><strong>'+money+'.00</strong></div>'+statusYear()+passportStamps()+
+ '<details><summary>'+t('Buchungen & Tagebuch','Transactions & travel journal')+'</summary><div class="ledger">'+rows+'</div><p>DIHEI'+(s.ticket?' · Billett Zürich HB → Bern':'')+'</p>'+s.log.slice(-3).map(l=>'<p>• '+l[+s.en]+'</p>').join('')+'</details>',
+ zh?t('WASD zum Gehen · G folgt der Route · E vor Ort. Arbeit, Erholung und Reisen kosten Zeit.','WASD to walk · G follows the route · E to interact. Work, rest and travel advance time.'):nextStop()?nextStop()[3]+' · G → E':t('Die Tagesausflüge sind offen.','Day trips are open.'))
+ choice((fresh?t('Zürich erkunden','Explore Zürich'):t('Weitergehen','Keep walking'))+(zh?' · '+target:''),walk)
+ if(zh){
+  if(l.job)choice(t('Zur Arbeit','Route to work')+' · '+Year.places[l.job].name,()=>routeTo(l.job))
+  else choice(t('Stellenangebote','Job openings')+' · 2',()=>show('listings'))
+  if(l.home)choice(t('Nach Hause','Route home')+' · '+Year.places[l.home].name,()=>routeTo(l.home))
+  else choice(t('Wohnungsmarkt','Find a home'),()=>show('housing'))
+ }
+ choice(t('Rechnungen','Bills')+' · CHF '+Year.due(l),()=>show('bills'))
+ if(zh){
+  if(l.job)choice(t('Stelle wechseln','Change jobs'),()=>show('listings'))
+  choice(t('Ruhetag','Rest one day')+' · − CHF '+(l.home?22:77),()=>{visiting=null;advanceLife(1,false)})
+  if(!s.events.includes('eth'))choice(t('Zur ETH Zürich · Campusjob','ETH Zürich · Campus job'),()=>{s.life.target=null;s.campus=true;walk()})
+  choice(t('Zum Zürich HB','Route to Zürich HB'),()=>routeTo(null))
+ }
+ if(!zh&&s.events.includes('aare'))choice(t('Rückreise planen','Plan return trip'),()=>{selected='Zürich';show('tour')})
+ choice(t('Schweizer Reise · 26 Kantone','Swiss journeys · 26 cantons'),()=>{selected=s.city;show('tour')})
+ choice(t('Spielfigur','Character')+' · '+s.character.type+' · '+(s.contacts||0)+' '+t('Kontakte','contacts'),()=>show('character'))
+ choice(t('Jodeln üben','Practice yodelling'),()=>show('yodel'))
+ choice(t('Neu anfangen','Start over'),()=>show('reset'))
+ }else if(id==='reset'){
+ panel('DIHEI',t('Spielstand löschen?','Erase your progress?'),'')
+ choice(t('Zurück','Back'),()=>show('wallet'));choice(t('Ja, neu anfangen','Yes, restart'),()=>{s={...initial(),en:s.en,mute:s.mute};load();show('cafe')})
+ }else if(id==='rail'){
+ panel('Zürich HB   /   '+money,'Zürich HB → Bern','<aside><b>'+t('Spielbillett · nicht gültig','Game ticket · not valid for travel')+'</b><p>'+t('Einfache Fahrt · 2. Klasse','One way · 2nd class')+'</p></aside><blockquote>«Im Zug bruchsch aber es Billett.»</blockquote>'+(s.en?'On the train, you still need a ticket.':''),t('Fiktiver Preis · 1 Tag plus Essen und Unterkunft','Fictional fare · 1 day plus food and lodging'))
+ if(!s.ticket&&s.cash<52)$('info').textContent=t('Zu wenig Guthaben. Wählen Sie eine Stelle im Bankkonto.','Insufficient funds. Open your bank account to find work.')
+ else if(!s.ticket)choice(t('Billett lösen · CHF 52','Buy ticket · CHF 52'),()=>{post('Zürich HB → Bern','Zürich HB → Bern',-52);s.ticket=true;record('Billett gelöst.','Ticket purchased.');show('rail')})
+ else choice(t('Einsteigen und nach Bern fahren','Board the train to Bern'),()=>{Year.advance(s,1,false,post);s.ticket=false;s.city='Bern';s.campus=false;record('In Bern angekommen.','Arrived in Bern.');load();walk()})
+ choice(t('In Zürich bleiben','Stay in Zürich'),walk)
+ }else if(id==='done'){
+ panel(s.city+'   /   '+money,t('So geht’s weiter','What happens next'),s.log.at(-1)[+s.en])
+ if(s.city==='Bern'&&s.events.includes('aare'))choice(t('Rückreise planen','Plan return trip'),()=>{selected='Zürich';show('tour')})
+ if(s.events.includes('aare'))choice(t('Tagesausflüge','Day trips'),()=>{selected=nextTrip();show('tour')})
+ choice(t('Weitergehen','Keep walking'),walk);choice(t('Bankkonto','Bank account'),()=>show('wallet'))
+ }else{
+ const [meta,title,body,options]=events[id]
+ panel(meta,title(),body(),t('Fiktive Begegnung','Fictional encounter'))
+ for(const [de,en,cost,result,translation] of options){
+  let delta=-cost
+  if(id==='aare'&&delta>0&&s.training)delta+=50
+  if(id==='aare'&&delta<0&&s.picnic)delta+=17
+  choice(t(de,en)+' · '+outcome(delta),()=>{
+   if(s.events.includes(id)||s.cash+delta<0)return
+   if(id==='eth'){s.campus=false;s.training=cost>0}
+   if(id==='market')s.picnic=cost>0
+   s.events.push(id);post(de,en,delta)
+   record(result+' ('+outcome(delta)+')',translation+' ('+outcome(delta)+')');show('done')
+  })
+  $('options').lastChild.disabled=s.cash+delta<0
+ }
+ }
+ $('veil').scrollTop=0;$('options').firstChild.focus({preventScroll:true})
+}
+const events={
+ eth:['ETH Zürich · Polyterrasse',()=>t('Ein Nachmittag am Campus','An afternoon on campus'),()=>t('Ein Team testet einen Stadtplan. Im nächsten Hörsaal beginnt ein Fotokurs. Für beides reicht die Zeit nicht.','A team is testing a city map. A photography class starts next door. You have time for one.'),[
+ ['Stadtplan testen','Test the map',-85,'Das Team bezahlt Ihren Test.','The team pays you for the test.'],
+ ['Fotokurs besuchen','Take the photo class',25,'Sie lernen, wie man Gebäude fotografiert. Ihr Honorar an der Aare steigt.','Your new camera skills increase the fee for your Aare assignment.']]],
+ market:['Bern · Marktgasse',()=>t('Die letzte Kiste','The last crate'),()=>t('Unter den Lauben schliesst ein Marktstand. Die Händlerin braucht Hilfe oder einen letzten Kunden.','A stall under the arcades is closing. The vendor needs a hand or one last customer.'),[
+ ['Beim Abbau helfen','Help pack the stall',-38,'Sie laden die letzte Kiste ein. Weiter zum Bundeshaus.','You load the last crate. Next stop, Bundeshaus.'],
+ ['Ein Picknick kaufen','Buy a picnic',14,'Sie packen das Picknick für die Aare ein.','You save your picnic for the Aare.']]],
+ federal:['Bern · Bundeshaus',()=>t('Direkt auf Sendung','Going live'),()=>t('Eine Reporterin sucht jemanden, der ihr Mikrofon hält. Gleichzeitig beginnt die Stadtführung.','A reporter needs someone to hold her microphone just as the walking tour starts.'),[
+ ['Beim Interview helfen','Assist with the interview',-55,'Der Beitrag ist im Kasten. Weiter zur Aare.','The interview wraps. Head to the Aare.'],
+ ['Stadtführung buchen','Join the walking tour',19,'Die Stadtführerin zeigt Ihnen den Weg zum Fluss.','The guide points you towards the river.']]],
+ aare:['Bern · Aare',()=>t('Abendlicht','Last light'),()=>t('Eine Redaktion möchte ein Flussbild. Oder geniessen Sie den Abend auf der Terrasse?','An editor wants a river photo. Or would you rather spend the evening on the terrace?'),[
+ ['Flussbild verkaufen','Sell a river photo',-45,'Ihr Bild erscheint im Reiseteil. Die Tagesausflüge sind jetzt offen.','Your shot makes the travel section. Day trips are now open.'],
+ ['Auf der Terrasse essen','Dine on the terrace',28,'Die Sonne geht unter. Die Tagesausflüge sind jetzt offen.','The sun sets. Day trips are now open.']]],
+
+ home:['Wohnen',()=>t('Schon vergeben?','Already taken?'),()=>t('Ihr Handy vibriert. Ihre Freundin Amina erhält bei jeder Liegenschaft derselben Verwaltung eine Absage. Heute heisst es, die Wohnung sei weg. Zehn Minuten später bekommen Sie mit denselben Angaben unter dem Namen Keller einen Besichtigungstermin. Amina vermutet Rassismus. Sie möchte selbst entscheiden, was passiert.','Your phone buzzes. Your friend Amina keeps getting turned down by the same letting agency. Today they say the flat is gone. Ten minutes later you get a viewing with identical details under the name Keller. Amina suspects racial discrimination. She wants to decide what happens next.'),[
+ ['Mit Amina beide Antworten drucken','Print both replies with Amina',2,'Amina vergleicht die Zeitstempel und nimmt die Nachrichten zu einer Beratungsstelle mit.','Amina compares the timestamps and brings the messages to a counselling service.'],
+ ['Zusammen mit dem Tram hinfahren','Go together by tram',5,'Amina kommt mit. Die Verwaltung nennt es ein «Missverständnis». Gemeinsam fragen Sie nach den Auswahlkriterien.','Amina joins you. The agency calls it a “misunderstanding”. Together you ask for the selection criteria.'],
+ ['Zum Weitersuchen einen Arbeitsplatz mieten','Rent a desk to keep looking together',8,'Sie verbringen den Abend mit der Wohnungssuche. Die fragliche Anzeige ist am nächsten Morgen immer noch online.','You spend the evening looking together. The supposedly taken flat is still listed the next morning.']]],
+ coffee:['Kiosk',()=>t('«Mit Hafermilch?»','“Oat milk?”'),()=>t('Am Kiosk duftet es nach Kaffee. Der Kaffee kostet sechs Franken. Der Blick aufs Preisschild ist gratis.','You pass a kiosk selling coffee for six francs. Looking at the price tag is free.'),[
+ ['Kaffee bestellen · CHF 6','Buy coffee · CHF 6',6,'Der Kaffee war ausgezeichnet. Für sechs Franken haben Sie die Tasse zweimal fotografiert.','Excellent coffee. For six francs you took two pictures of the cup.'],
+ ['Kisten einräumen','Restock the kiosk',-18,'Der Inhaber bezahlt Sie für die Hilfe.','The owner pays you for unloading the crates.']]],
+ laundry:['Waschküche',()=>t('Waschtag','Laundry day'),()=>t('Eine Nachricht im Hauschat. Ihr Name steht im Waschplan, aber jemand schickt ein Foto einer fremden Socke in der Maschine. Noch 57 Minuten.','A photo lands in the building group chat. It’s your laundry slot but someone else’s lone sock is spinning in the machine. 57 minutes remaining.'),[
+ ['Einen Zettel laminieren','Laminate a note',3,'Am Abend hängt neben Ihrem Zettel eine laminierte Anleitung zum Aufhängen von Zetteln.','By evening there’s a laminated guide to posting notes beside your note.'],
+ ['Für den Nachbarn waschen','Take a paid laundry shift',-15,'Er bezahlt Sie für die Wäsche. Die Socke gehört ihm auch nicht.','He pays you for the laundry. The sock isn’t his either.']]]
+}
+function randomEvent(){
+ const pool=(s.character.stories?['home','coffee','laundry']:['coffee','laundry']).filter(k=>!s.events.includes(k))
+ if(pool.length)show(pool[Math.floor(Math.random()*pool.length)])
+ else return
+}
+$('hud').onclick=()=>show('wallet')
+$('lang').onclick=()=>{s.en=!s.en;show(page)}
+$('sound').onclick=()=>{s.mute=!s.mute;if(s.mute)clip?.pause();else if(!['cafe','yodel'].includes(page))speak(page==='rail'?3:page==='intro'?2:1);show(page)}
+world.onload=()=>{pause(page!=='walk',s.city==='Bern'?s.bernPos:s.pos);if(page==='walk')world.focus()}
+addEventListener('message',e=>{
+ if(e.origin!==location.origin||e.source!==world.contentWindow||!isGameScene()||page!=='walk')return
+ if(['pass-position','bern-pos'].includes(e.data?.type)){
+  if(e.data.type!==(s.city==='Bern'?'bern-pos':'pass-position')||!Array.isArray(e.data.pos)||e.data.pos.length!==4||!e.data.pos.every(Number.isFinite))return
+ }
+ if(e.data?.type==='street-talk'&&!s.shift&&['Noé','Mia','Luca','Sara','Emil','Léa'].includes(e.data.name)){neighbour=e.data.name;return show('neighbour')}
+ if(e.data==='pass-open')return show('wallet')
+ if(s.shift){
+  if(e.data?.type==='pass-position'){s.pos=e.data.pos;save()}
+  if(e.data==='parcel'&&Year.near(s.pos,s.shift.tasks[s.shift.index].id))show('handoff')
+  return
+ }
+ if(s.city==='Bern'){
+  if(e.data?.type==='bern-pos'){s.bernPos=e.data.pos;save()}
+  const job=nextStop()
+  if(e.data==='bern-job'&&job&&s.bernPos&&Math.hypot(s.bernPos[0]-job[1],s.bernPos[1]-job[2])<6)show(job[0])
+  return
+ }
+ if(e.data?.type==='life-visit'&&Year.near(s.pos,e.data.id)){visiting=e.data.id;show('visit');return}
+ if(e.data==='pass-eth'&&!s.events.includes('eth')&&s.pos&&Math.hypot(s.pos[0]-290,s.pos[1]+690)<12)show('eth')
+ if(e.data?.type==='pass-position'){s.pos=e.data.pos;save()}
+ if(e.data==='pass-event'&&s.cash>=8){s.crossed=true;randomEvent()}
+ if(e.data==='pass-rail'&&s.pos&&Math.hypot(s.pos[0]+223,s.pos[1]+810.5)<3.6){speak(3);show('rail')}
+})
+addEventListener('keydown',e=>{if(e.key==='Escape'&&s.accepted&&page!=='walk'&&!s.shift)walk()})
+load();show(location.hash==='#yodel'?'yodel':'cafe')
+</script></html>
